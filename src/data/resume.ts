@@ -46,8 +46,9 @@ export const experience: Experience[] = [
       "Built shared-Kotlin crypto for ISO 18013-5 mDoc, COSE/JWS and a from-scratch CBOR codec — 16-test RFC/NIST conformance suite passing on JVM and Kotlin/Native.",
       "Migrated client apps (Quepass, Use Case App, Idp wallet, Angle) to KMP with Ktor, Koin, SQLDelight and MVI; CI runs the shared test suite on JVM and iOS simulator.",
       "Built Avix — an airport check-in kiosk for an aviation client (KMP, Android + iOS) with hardware-backed device identity: P-256 keys in Android Keystore / iOS Secure Enclave, signed handshake, heartbeat and per-visit SDK credentials.",
+      "Built Face Pass, a biometric rail-gate kiosk shown at GITEX — passenger booking + Face Pass activation, kiosk face match that opens the physical e-gate, prod hardening and a GitLab CI pipeline with Semgrep and DefectDojo.",
       "Built Camel Race Registration — a KMP Android + iOS app for on-site event registration with Emirates ID government verification, kiosk mode and full Arabic / RTL support.",
-      "Hardened the Quepass SDK (Android + native iOS): hardware-backed device keys, App Attest, signed image bundles, frame-integrity watermarking and an R8 release gate.",
+      "Hardened and extended the Quepass SDK (Android + native iOS): hardware-backed device keys, App Attest, signed image bundles, frame-integrity watermarking, R8 release gate, and front-camera document capture for kiosks.",
       "Worked on Copnex360, a compliance journey platform (Fastify / TypeScript Turborepo) — case-manager console, rule catalogue, tiers and brand identities — plus its KMP SDK.",
       "Delivered web projects end to end, e.g. a Next.js + Supabase store website with a mobile-first admin PWA for stock, prices and photo uploads.",
       "Set up release pipelines on GitHub Actions: SDK publishing to GitHub Packages with auto version stamps, Android & signed iOS builds to Firebase App Distribution / TestFlight, Crashlytics on both platforms.",
@@ -137,6 +138,25 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "Face Pass — Biometric Rail Gate Kiosk",
+    category: "GITEX 2026 Demo · Android",
+    period: "Dec 2026",
+    featured: true,
+    shots: ["/projects/face-pass/1.jpg", "/projects/face-pass/2.jpg", "/projects/face-pass/3.jpg"],
+    colors: ["#c8102e", "#6b0f1a"],
+    screenIcon: "🚆",
+    screenLabel: "Face Pass gate",
+    description:
+      "Walk-through face boarding for a national rail operator, demoed at GITEX. One Android app runs in two modes: a passenger app to book a journey and activate Face Pass, and a gate kiosk that matches the traveller's face with the Quepass SDK and opens the physical e-gate over a secure webhook.",
+    highlights: [
+      "Register + Kiosk modes in one APK; Fast Track activation and bookings with Face Pass",
+      "Kiosk face match → e-gate open, countdown result screens, QR fallback and auto-return",
+      "Prod build: release signing, R8, https-only network, masked logs, locked built-in settings",
+      "GitLab CI — Semgrep, unit tests, release APK to Firebase App Distribution, DefectDojo reports",
+    ],
+    tags: ["Kotlin", "Jetpack Compose", "Hilt", "Quepass SDK", "GitLab CI", "Kiosk"],
+  },
+  {
     name: "Camel Race Registration",
     category: "Gov Registration · Kotlin Multiplatform",
     period: "Nov 2026",
@@ -190,7 +210,7 @@ export const projects: Project[] = [
       "Case-manager console — rule catalogue, tiers, per-client brand identities",
       "Single-use journey links with consent steps and clear error states",
       "Fastify + TypeScript Turborepo backend and web apps",
-      "Copnex360 KMP SDK + demo host app for Android and iOS",
+      "Copnex360 KMP SDK — journey UI, identity adapter, address map, signed requests — with a demo host app for Android and iOS",
     ],
     tags: ["TypeScript", "Fastify", "Turborepo", "Kotlin Multiplatform", "KYC"],
   },
@@ -252,6 +272,8 @@ export const projects: Project[] = [
       "Signed iOS + Android builds shipped via Firebase App Distribution / TestFlight",
       "Host theming API — appearance, accent seed & KioskStyle branding for kiosk and capture screens",
       "Security hardening — Keystore / Secure Enclave device keys, App Attest, signed image bundles, frame-integrity watermark, R8 release gate",
+      "Front-camera document capture on Android + iOS — sharpest-frame pick, full-sensor stills, gates tuned for fixed-focus kiosk lenses",
+      "Interactive processing loader, face-crop JPEG pipeline, extra request headers (Cloudflare Access) on every SDK call",
       "Lottie face overlays (Compottie), Crashlytics + shareable diagnostics log",
     ],
     tags: ["Compose Multiplatform", "iOS", "Android", "Idenex SDK"],
@@ -616,7 +638,7 @@ export const skills: { category: string; items: string[] }[] = [
   },
   {
     category: "DevOps & Tools",
-    items: ["GitHub Actions", "Firebase App Distribution", "Maven Publish", "Fastlane", "Crashlytics", "Play Console"],
+    items: ["GitHub Actions", "Firebase App Distribution", "GitLab CI", "Semgrep / DefectDojo", "Maven Publish", "Fastlane", "Crashlytics", "Play Console"],
   },
 ];
 
