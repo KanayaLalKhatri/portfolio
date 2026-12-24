@@ -46,6 +46,7 @@ export const experience: Experience[] = [
       "Built shared-Kotlin crypto for ISO 18013-5 mDoc, COSE/JWS and a from-scratch CBOR codec — 16-test RFC/NIST conformance suite passing on JVM and Kotlin/Native.",
       "Migrated client apps (Quepass, Use Case App, Idp wallet, Angle) to KMP with Ktor, Koin, SQLDelight and MVI; CI runs the shared test suite on JVM and iOS simulator.",
       "Built Avix — an airport check-in kiosk for an aviation client (KMP, Android + iOS) with hardware-backed device identity: P-256 keys in Android Keystore / iOS Secure Enclave, signed handshake, heartbeat and per-visit SDK credentials.",
+      "Built the FaceSign KMP SDK — a face-verified e-signing journey (Android AAR + iOS XCFramework) with end-to-end sealed requests (ECDH P-256, HKDF, AES-256-GCM) and 197 tests.",
       "Built Face Pass, a biometric rail-gate kiosk shown at GITEX — passenger booking + Face Pass activation, kiosk face match that opens the physical e-gate, prod hardening and a GitLab CI pipeline with Semgrep and DefectDojo.",
       "Built Camel Race Registration — a KMP Android + iOS app for on-site event registration with Emirates ID government verification, kiosk mode and full Arabic / RTL support.",
       "Hardened and extended the Quepass SDK (Android + native iOS): hardware-backed device keys, App Attest, signed image bundles, frame-integrity watermarking, R8 release gate, and front-camera document capture for kiosks.",
@@ -138,6 +139,25 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "FaceSign SDK — Face-Verified e-Signing (KMP)",
+    category: "KMP SDK · Android + iOS",
+    period: "Dec 2026",
+    featured: true,
+    shots: ["/projects/facesign/1.jpg", "/projects/facesign/2.jpg", "/projects/facesign/3.jpg"],
+    colors: ["#c9a85c", "#1f2937"],
+    screenIcon: "✍️",
+    screenLabel: "Sign document",
+    description:
+      "Kotlin Multiplatform SDK that runs a full document-signing journey inside any host app — consent, draw or upload a signature, place it on the document, confirm with a Quepass face check, then download the signed copy. Ships as an Android AAR and an iOS XCFramework, matching the web SDK's behaviour, calls and error codes.",
+    highlights: [
+      "End-to-end sealed transport: ECDH P-256 → HKDF-SHA-256 → AES-256-GCM per request",
+      "Signature draw / upload (incl. TIFF), multi-page placement, in-app PDF viewer",
+      "Brand colour + light / dark theming with 4.5:1 contrast kept automatically; large-font & tablet layouts",
+      "197 tests; detekt, API check, Kover and AAR verification as release gates",
+    ],
+    tags: ["Kotlin Multiplatform", "Compose MP", "Cryptography", "Quepass SDK", "e-Signature"],
+  },
+  {
     name: "Face Pass — Biometric Rail Gate Kiosk",
     category: "GITEX 2026 Demo · Android",
     period: "Dec 2026",
@@ -151,7 +171,7 @@ export const projects: Project[] = [
     highlights: [
       "Register + Kiosk modes in one APK; Fast Track activation and bookings with Face Pass",
       "Kiosk face match → e-gate open, countdown result screens, QR fallback and auto-return",
-      "Prod build: release signing, R8, https-only network, masked logs, locked built-in settings",
+      "Prod build: release signing, R8, https-only network, FLAG_SECURE screens, PII-redacted logs, locked settings",
       "GitLab CI — Semgrep, unit tests, release APK to Firebase App Distribution, DefectDojo reports",
     ],
     tags: ["Kotlin", "Jetpack Compose", "Hilt", "Quepass SDK", "GitLab CI", "Kiosk"],
